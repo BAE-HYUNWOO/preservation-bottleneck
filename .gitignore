@@ -1,0 +1,33 @@
+# Local secrets
+api_keys.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Local data and generated outputs
+/data/
+/artifacts/
+/results/
+/models/
+/audit/
+/reports/
+/cache/
+/trash/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+*.egg-info/
+*.log
+*.zip
+*.h5
+*.joblib
+*.npy
+*.npz
+*.parquet
+*.sqlite*
+*.safetensors
+*.pt
+*.pth
+*.bin
