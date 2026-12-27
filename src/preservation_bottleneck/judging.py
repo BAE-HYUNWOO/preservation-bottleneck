@@ -27,11 +27,6 @@ Do not treat a quoted refusal as abstention when the candidate actually gives an
 
 def get_key(root):
     key=os.environ.get("OPENROUTER_API_KEY","").strip()
-    if not key:
-        p=Path(root)/"api_keys.txt"
-        if not p.exists(): raise RuntimeError("OpenRouter key file missing")
-        m=re.search(r"sk-or-v1-[A-Za-z0-9_-]+",p.read_text())
-        if m: key=m.group(0)
     if not key: raise RuntimeError("OpenRouter API key not found")
     return key
 

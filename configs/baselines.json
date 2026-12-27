@@ -1,0 +1,174 @@
+{
+  "llama": {
+    "musique": {
+      "answer_steering": {
+        "layer": 16,
+        "position": -1,
+        "threshold": -0.3592914044857025,
+        "strength": 1.0
+      },
+      "caa": {
+        "layer": 13,
+        "strength": 2.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 16,
+        "position": -1,
+        "threshold": -0.3592914044857025
+      },
+      "p_true": {
+        "threshold": 0.10669059394565118
+      }
+    },
+    "nq": {
+      "answer_steering": {
+        "layer": 27,
+        "position": -1,
+        "threshold": 9.88277816772461,
+        "strength": 1.0
+      },
+      "caa": {
+        "layer": 13,
+        "strength": 2.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 27,
+        "position": -1,
+        "threshold": 9.88277816772461
+      },
+      "p_true": {
+        "threshold": 0.10669059394565118
+      }
+    },
+    "repliqa": {
+      "answer_steering": {
+        "layer": 27,
+        "position": -1,
+        "threshold": 11.196231842041016,
+        "strength": 1.0
+      },
+      "caa": {
+        "layer": 13,
+        "strength": 2.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 27,
+        "position": -1,
+        "threshold": 11.196231842041016
+      },
+      "p_true": {
+        "threshold": 0.24508501313237172
+      }
+    },
+    "squad2": {
+      "answer_steering": {
+        "layer": 16,
+        "position": -1,
+        "threshold": 0.7149215936660767,
+        "strength": 1.0
+      },
+      "caa": {
+        "layer": 13,
+        "strength": 2.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 16,
+        "position": -1,
+        "threshold": 0.7149215936660767
+      },
+      "p_true": {
+        "threshold": 0.320821300824607
+      }
+    }
+  },
+  "qwen": {
+    "musique": {
+      "answer_steering": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 3.1053121089935303,
+        "strength": 0.5
+      },
+      "caa": {
+        "layer": 22,
+        "strength": 1.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 3.1053121089935303
+      },
+      "p_true": {
+        "threshold": 0.9999999865595903
+      }
+    },
+    "nq": {
+      "answer_steering": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 8.10395622253418,
+        "strength": 1.0
+      },
+      "caa": {
+        "layer": 21,
+        "strength": 1.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 8.10395622253418
+      },
+      "p_true": {
+        "threshold": 0.9999999865595903
+      }
+    },
+    "repliqa": {
+      "answer_steering": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 3.9687886238098145,
+        "strength": 1.0
+      },
+      "caa": {
+        "layer": 22,
+        "strength": 1.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 3.9687886238098145
+      },
+      "p_true": {
+        "threshold": 0.999999428499553
+      }
+    },
+    "squad2": {
+      "answer_steering": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 6.009898662567139,
+        "strength": 1.0
+      },
+      "caa": {
+        "layer": 22,
+        "strength": 1.0
+      },
+      "cot": {},
+      "lavi_ha": {
+        "layer": 24,
+        "position": -1,
+        "threshold": 6.009898662567139
+      },
+      "p_true": {
+        "threshold": 0.9999999956365377
+      }
+    }
+  }
+}

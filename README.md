@@ -1,38 +1,38 @@
-# The Preservation Bottleneck: Repair and Harm in Answerability-Guided Activation Steering
+# The Preservation Bottleneck
 
-Research code and experimental artifacts for studying answerability detection, activation steering, and the trade-off between repairing incorrect responses and preserving correct ones.
+Repair and harm in answerability-guided activation steering.
 
 ## Experimental setting
 
-Models: Qwen3-4B and Llama-3.2-3B-Instruct. Benchmarks: SQuAD 2.0, RepLiQA, Natural Questions and MuSiQue. The final balanced dataset contains 3,600 items. Each leave-one-dataset-out fold uses 1,200 training, 600 validation, 600 calibration, 300 IID test and 400 OOD test items. Use the final LODO manifest, not historical split labels. Earlier experimental exposure means these evaluations should not be described as untouched test sets.
+Qwen3-4B and Llama-3.2-3B-Instruct are evaluated using four frozen leave-one-dataset-out (LODO) configurations over SQuAD 2.0, RepLiQA, Natural Questions and MuSiQue. Each fold has 1,200 training, 600 validation, 600 calibration, 300 IID test, and 400 OOD test items. Two additional external benchmarks, NewsQA and QASPER, have 400 balanced items each (200 answerable and 200 unanswerable), evaluated under all four frozen configurations. Each repeated external item–fold record receives weight 0.25. The integrated OOD evaluation therefore has 2,400 effective items per model and method.
 
-## Environment
+## Quick start
 
-Recorded environment: Linux, Python 3.12.3, PyTorch 2.8.0+cu128. From the repository root:
-
+Obtain the accompanying artifact bundle and set its local path:
 ```sh
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r requirements.txt
-python -m pip install -e . --no-deps
+python -m pip install -e ".[notebook]"
+export PB_DATA_ROOT=/absolute/path/to/artifact_bundle
+python -m preservation_bottleneck.replay
 ```
 
-The requirements record observed direct package versions, not a complete transitive lockfile. Installation in a fresh environment has not yet been validated. CPU replay does not require a GPU; generation requires compatible GPU hardware and local model weights. Historical scripts may require additional configuration and dependencies.
+Three notebooks are provided for inspecting the dataset and detector, reproducing the main evaluation, and reproducing the oracle and uncertainty analysis. The Python replay uses adjudicated outcomes and recorded FLOPs, not a new GPU inference or judge run. For optional inspection of trusted frozen probes and directions, install `.[frozen]`; use the original package versions recorded in the experimental environment if loading pickled estimators. Do not load joblib files from untrusted sources.
 
-## Layout
+## Files
 
-- `src/preservation_bottleneck/`: canonical implementation
-- `src/provail/`: compatibility namespace; other legacy modules retain historical names
-- `notebooks/`: twelve ordered replay notebooks
-- `config/`, `configs/`, `prompts/`: experimental settings and prompts
-- `scripts/`, `tests/`: utilities and checks
-- `data/`: local datasets, splits, activation registry and response banks
-- `artifacts/frozen/`: frozen probes, predictors and directions
-- `results/`: historical outputs still required by some replay and legacy routines
+- `src/preservation_bottleneck/`: scoring, frozen detector and steering primitives, semantic judgment utilities, GPU generation primitives, oracle and statistical replay.
+- `notebooks/`: three focused analysis notebooks.
+- `configs/`, `prompts/`: model architecture and baseline prompt specifications.
+- `results/`: recorded reference tables and core-only supplementary diagnostics.
+- Artifact bundle: item outcomes, cost provenance, oracle evidence, split identifiers, frozen parameters, and detector evaluation.
 
-## Reproduction
+## Metric definitions
 
-Restore the required data, artifacts and result files at their original relative paths before running the notebooks. From the repository root run `python scripts/validate_final_data.py`, then execute notebooks 01–12 in order. Default execution is replay of existing experimental records. Legacy execution branches are not a validated end-to-end training pipeline. CPU replay was validated on the original AutoDL environment; fresh-install and GPU regeneration remain unverified.
+Accuracy is the weighted rate of CorrectA and AbsU. Decision macro-F1 is computed from the weighted confusion matrix; CorrectA, WrongA and AnsU count as answering, whereas invalid outcomes do not. rFLOPs is the arithmetic mean of ratios of weighted method FLOPs to direct QA FLOPs within each frozen fold, not a pooled ratio. The cost records include estimates, not hardware counter measurements.
 
-## Release status
+External oracle expansion uses the matched oracle plus the available additional screened actions; it is not a claim of exhaustively running every screened action on every external item. Combined expanded results also use recorded core aggregate oracle counts (Qwen 1341; Llama 1284); item-level core expanded parity is not claimed. Core-only supplementary diagnostics are kept separate from the six-benchmark integrated main table. The external HDR confidence intervals use 50,000 item-clustered, answerability-stratified bootstrap replicates, with four folds per item and Holm correction for primary Adaptive comparisons.
 
-Code, data and frozen artifacts are intended for separate distribution. Download locations and redistribution permissions are pending verification. Do not upload raw benchmark data, credentials or intermediate caches indiscriminately. No license is granted by this README; licensing and citation metadata remain to be finalized before public release.
+## Scope and release status
+
+This bundle reproduces the final recorded main and oracle tables from item-level evidence. It does not claim a portable end-to-end fresh-training or GPU regeneration pipeline. Historical experiment implementation and full activation caches are retained privately on the original research machine. Earlier experimental exposure means these evaluations should not be described as untouched test sets. Dataset text redistribution, publication visibility, license and citation metadata must be reviewed before public release. No benchmark text or generated response text is included in the default artifact bundle.
+
+The generation primitives retain prompt validation, greedy decoding, and full/prefix-cached residual injection. They require compatible CUDA PyTorch and Transformers; GPU parity has not been rerun for this refactored package. Use the recorded environment and supply original prompt-template settings (including Llama date where applicable).

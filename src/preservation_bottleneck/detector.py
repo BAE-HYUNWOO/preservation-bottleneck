@@ -5,7 +5,6 @@ import pandas as pd
 from .paths import ARTIFACTS
 from .activations import pooled
 
-STAGES={'llama':'detector100_v1','qwen':'detector_qwen123_v1'}
 
 def load_probe(model, fold):
     root=ARTIFACTS/'frozen'/model/'detector'
