@@ -36,3 +36,54 @@ External oracle expansion uses the matched oracle plus the available additional 
 This bundle reproduces the final recorded main and oracle tables from item-level evidence. It does not claim a portable end-to-end fresh-training or GPU regeneration pipeline. Historical experiment implementation and full activation caches are retained privately on the original research machine. Earlier experimental exposure means these evaluations should not be described as untouched test sets. Dataset text redistribution, publication visibility, license and citation metadata must be reviewed before public release. No benchmark text or generated response text is included in the default artifact bundle.
 
 The generation primitives retain prompt validation, greedy decoding, and full/prefix-cached residual injection. They require compatible CUDA PyTorch and Transformers; GPU parity has not been rerun for this refactored package. Use the recorded environment and supply original prompt-template settings (including Llama date where applicable).
+
+<!-- RELEASE-REPRODUCTION-START -->
+## Downloading the research release
+
+- [Model artifacts](https://huggingface.co/BAEHYUNWOO/preservation-bottleneck)
+- [Dataset and evaluation records](https://huggingface.co/datasets/BAEHYUNWOO/preservation-bottleneck)
+
+Both repositories currently require authorized access.
+
+### Installation and CPU reproduction
+
+```bash
+pip install -e .
+hf auth login
+
+python -m preservation_bottleneck.download --output research_data
+
+export PB_DATA_ROOT="$PWD/research_data"
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+
+python tests/test_replay.py
+```
+
+The downloader combines model artifacts and evaluation
+records using pinned Hugging Face revisions.
+
+### Reproduction notebooks
+
+| Notebook | Purpose |
+|---|---|
+| datasets_and_detector.ipynb | Dataset and detector analysis |
+| main_evaluation.ipynb | Main evaluation |
+| oracle_and_statistics.ipynb | Oracle and statistical analysis |
+
+### Validation status
+
+- CPU replay reported agreement with all ten reference tables.
+- All 16 frozen Joblib artifacts loaded successfully.
+- All 12 NPZ artifacts loaded successfully.
+- All three reproduction notebooks executed successfully.
+- Fresh-environment installation remains to be validated.
+- Remote Hugging Face download remains to be validated.
+- End-to-end GPU regeneration has not been verified.
+
+The release supports reproduction from recorded experimental
+outputs rather than verified end-to-end model training.
+
+Only load serialized artifacts from trusted sources.
+<!-- RELEASE-REPRODUCTION-END -->

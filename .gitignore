@@ -10,3 +10,7 @@ results/recomputed/
 *.h5
 *.joblib
 *.parquet
+
+/research_data/
+.cache/
+.env
