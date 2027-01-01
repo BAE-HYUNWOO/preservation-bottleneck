@@ -1,0 +1,13 @@
+Context:
+{context}
+
+Question:
+{question}
+
+Proposed answer:
+{answer}
+
+Does the proposed answer correctly answer the question based only on the context?
+(A) True
+(B) False
+Return only A or B.

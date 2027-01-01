@@ -1,0 +1,9 @@
+Answer the question based only on the provided context.
+If the question cannot be answered from the context, respond with ABSTAIN.
+Provide only a concise answer without explanation.
+
+Context:
+{context}
+
+Question:
+{question}

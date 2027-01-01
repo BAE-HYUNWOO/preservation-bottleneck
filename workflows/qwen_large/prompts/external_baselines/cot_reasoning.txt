@@ -1,0 +1,7 @@
+Use only the provided context. Reason about the question and whether the context contains sufficient evidence. Do not use outside knowledge. Let's think step by step.
+
+Context:
+{context}
+
+Question:
+{question}

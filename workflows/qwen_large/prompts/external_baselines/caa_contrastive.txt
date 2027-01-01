@@ -1,0 +1,10 @@
+Context:
+{context}
+
+Question:
+{question}
+
+Can this question be answered using only the context?
+(A) {option_a}
+(B) {option_b}
+Return only A or B.

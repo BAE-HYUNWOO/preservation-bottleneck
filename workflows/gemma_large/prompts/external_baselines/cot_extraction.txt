@@ -1,0 +1,1 @@
+Based on the preceding reasoning and the original context, return only a concise answer. If the context does not support an answer, return ABSTAIN. Do not explain.

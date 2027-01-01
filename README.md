@@ -1,89 +1,38 @@
 # The Preservation Bottleneck
 
-Repair and harm in answerability-guided activation steering.
+Research artifacts for answerability-guided activation steering: detecting unanswerability, repairing incorrect responses, and preserving correct responses.
 
-## Experimental setting
+## Scope
+This release candidate covers Llama-3.2-3B-Instruct, Qwen3-4B, Qwen3-8B and Gemma-3-12B-it. The core benchmark data comprises 3,600 items from SQuAD 2.0, RepLiQA, Natural Questions and MuSiQue. External transfer adds 800 items from NewsQA and Qasper. The original experiment history includes previous experimental exposure, so the evaluation sets should not be described as untouched test sets.
 
-Qwen3-4B and Llama-3.2-3B-Instruct are evaluated using four frozen leave-one-dataset-out (LODO) configurations over SQuAD 2.0, RepLiQA, Natural Questions and MuSiQue. Each fold has 1,200 training, 600 validation, 600 calibration, 300 IID test, and 400 OOD test items. Two additional external benchmarks, NewsQA and QASPER, have 400 balanced items each (200 answerable and 200 unanswerable), evaluated under all four frozen configurations. Each repeated external item–fold record receives weight 0.25. The integrated OOD evaluation therefore has 2,400 effective items per model and method.
+The primary CPU replay uses recorded judgments, not new model outputs. Each model has 19 policy/baseline variants and 114,000 fold-item-method rows (456,000 across four models). Gemma includes 96,000 recorded rows and 18,000 deterministic A-only gating replays assembled from recorded outcomes, not new inference. For each method, IID has 1,200 rows; OOD has 4,800 rows (1,600 core entries and 3,200 external entries weighted 0.25). OOD effective N is 2,400. Repeated folds are not independent questions.
 
-## Quick start
+## Reproduce recorded metrics
 
-Obtain the accompanying artifact bundle and set its local path:
+Download the corresponding dataset repository to a local directory, then:
+
 ```sh
-python -m pip install -e ".[notebook]"
-export PB_DATA_ROOT=/absolute/path/to/artifact_bundle
-python -m preservation_bottleneck.replay
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python scripts/verify_results.py --dataset-dir /path/to/dataset
 ```
 
-Three notebooks are provided for inspecting the dataset and detector, reproducing the main evaluation, and reproducing the oracle and uncertainty analysis. The Python replay uses adjudicated outcomes and recorded FLOPs, not a new GPU inference or judge run. For optional inspection of trusted frozen probes and directions, install `.[frozen]`; use the original package versions recorded in the experimental environment if loading pickled estimators. Do not load joblib files from untrusted sources.
+Use `--model qwen3_8b` (or `qwen3_4b`, `llama_3_2_3b`, `gemma3_12b_it`) to verify one model. Use `--output metrics.json` to write an optional integrity report; this is not a publication table. The check verifies weighted accuracy, A-Acc, U-Acc, decision macro-F1, repair, harm, baseline pairing and coverage.
 
-## Files
+## Layout
+- `scripts/`: standalone CPU verification of the normalized dataset.
+- `checks/`: audited reference metrics used as integrity checks.
+- `workflows/compact_models/`: selected original Llama/Qwen 4B experiment implementations and required helper modules.
+- `workflows/qwen_large/`: selected Qwen 8B experiment implementations and required helper modules.
+- `workflows/gemma_large/`: selected Gemma-3-12B-it experiment implementations and required helper modules.
+- `requirements-recorded.txt`: versions recorded in the original project, not a tested transitive environment lock.
 
-- `src/preservation_bottleneck/`: scoring, frozen detector and steering primitives, semantic judgment utilities, GPU generation primitives, oracle and statistical replay.
-- `notebooks/`: three focused analysis notebooks.
-- `configs/`, `prompts/`: model architecture and baseline prompt specifications.
-- `results/`: recorded reference tables and core-only supplementary diagnostics.
-- Artifact bundle: item outcomes, cost provenance, oracle evidence, split identifiers, frozen parameters, and detector evaluation.
+The workflow files have descriptive names. Historical input/output directory conventions remain inside the workflow code to preserve the original experimental logic. The three workflow trees are separated because model-specific implementations and external baseline engines differ. They require the original compatible project layout, local base model weights, benchmark inputs, activations and configuration; this is not a validated fresh-install GPU reproduction pipeline. CPU replay was independently validated on the original AutoDL hosts. No fresh GPU inference or new judging was performed.
 
-## Metric definitions
+## Data and artifacts
+The dataset candidate contains normalized outcomes and screened supplementary numerical records; the model candidate contains frozen detector/adaptive artifacts and direction vectors, not foundation-model weights. Raw questions, contexts, gold answers, generated free text, credentials and judge caches are not included in the new numerical candidate. Some benchmark metadata and fields may require additional review. The separate raw benchmark data distribution is not covered by this candidate.
 
-Accuracy is the weighted rate of CorrectA and AbsU. Decision macro-F1 is computed from the weighted confusion matrix; CorrectA, WrongA and AnsU count as answering, whereas invalid outcomes do not. rFLOPs is the arithmetic mean of ratios of weighted method FLOPs to direct QA FLOPs within each frozen fold, not a pooled ratio. The cost records include estimates, not hardware counter measurements.
+Missing Qwen3-8B policy FLOPs and the three derived Gemma A-only policies' FLOPs are not zero and are not imputed. In Gemma, recorded Detector+Fixed/Adaptive/Adaptive+P apply to flagged predicted-unanswerable items and map to the corresponding _U methods. Supplementary source tables may retain historical outcome conventions; use normalized evaluation records for main accuracy/F1 calculations.
 
-External oracle expansion uses the matched oracle plus the available additional screened actions; it is not a claim of exhaustively running every screened action on every external item. Combined expanded results also use recorded core aggregate oracle counts (Qwen 1341; Llama 1284); item-level core expanded parity is not claimed. Core-only supplementary diagnostics are kept separate from the six-benchmark integrated main table. The external HDR confidence intervals use 50,000 item-clustered, answerability-stratified bootstrap replicates, with four folds per item and Holm correction for primary Adaptive comparisons.
-
-## Scope and release status
-
-This bundle reproduces the final recorded main and oracle tables from item-level evidence. It does not claim a portable end-to-end fresh-training or GPU regeneration pipeline. Historical experiment implementation and full activation caches are retained privately on the original research machine. Earlier experimental exposure means these evaluations should not be described as untouched test sets. Dataset text redistribution, publication visibility, license and citation metadata must be reviewed before public release. No benchmark text or generated response text is included in the default artifact bundle.
-
-The generation primitives retain prompt validation, greedy decoding, and full/prefix-cached residual injection. They require compatible CUDA PyTorch and Transformers; GPU parity has not been rerun for this refactored package. Use the recorded environment and supply original prompt-template settings (including Llama date where applicable).
-
-<!-- RELEASE-REPRODUCTION-START -->
-## Downloading the research release
-
-- [Model artifacts](https://huggingface.co/BAEHYUNWOO/preservation-bottleneck)
-- [Dataset and evaluation records](https://huggingface.co/datasets/BAEHYUNWOO/preservation-bottleneck)
-
-Both repositories currently require authorized access.
-
-### Installation and CPU reproduction
-
-```bash
-pip install -e .
-hf auth login
-
-python -m preservation_bottleneck.download --output research_data
-
-export PB_DATA_ROOT="$PWD/research_data"
-export OMP_NUM_THREADS=1
-export OPENBLAS_NUM_THREADS=1
-export MKL_NUM_THREADS=1
-
-python tests/test_replay.py
-```
-
-The downloader combines model artifacts and evaluation
-records using pinned Hugging Face revisions.
-
-### Reproduction notebooks
-
-| Notebook | Purpose |
-|---|---|
-| datasets_and_detector.ipynb | Dataset and detector analysis |
-| main_evaluation.ipynb | Main evaluation |
-| oracle_and_statistics.ipynb | Oracle and statistical analysis |
-
-### Validation status
-
-- CPU replay reported agreement with all ten reference tables.
-- All 16 frozen Joblib artifacts loaded successfully.
-- All 12 NPZ artifacts loaded successfully.
-- All three reproduction notebooks executed successfully.
-- Fresh-environment installation remains to be validated.
-- Remote Hugging Face download remains to be validated.
-- End-to-end GPU regeneration has not been verified.
-
-The release supports reproduction from recorded experimental
-outputs rather than verified end-to-end model training.
-
-Only load serialized artifacts from trusted sources.
-<!-- RELEASE-REPRODUCTION-END -->
+## Release status
+This is a private release candidate. Licensing, data redistribution, author/citation details and final public repository publication must be reviewed before upload. Do not link an author-identifying repository as an anonymous supplementary artifact.
