@@ -36,3 +36,7 @@ Missing Qwen3-8B policy FLOPs and the three derived Gemma A-only policies' FLOPs
 
 ## Release status
 This is a private release candidate. Licensing, data redistribution, author/citation details and final public repository publication must be reviewed before upload. Do not link an author-identifying repository as an anonymous supplementary artifact.
+
+
+## Gemma protocol update
+See [current Gemma rerun workflow](workflows/gemma_large/README.md). The refreshed Gemma evaluation uses the same fixed-grid reference rule in all four folds. The three other models are unchanged. The CPU check expects the refreshed Gemma dataset; rerun-specific analytical token costs are recomputed using the original convention.

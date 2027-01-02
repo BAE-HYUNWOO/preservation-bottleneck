@@ -88,3 +88,4 @@ def main():
         with p.output.open("x") as f:json.dump(result,f,indent=2)
     print("[PASS]",len(result),"metric groups. No model inference or judging performed.")
 if __name__=="__main__":main()
+
