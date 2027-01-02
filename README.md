@@ -1,3 +1,15 @@
+# Preservation Bottleneck: unified-protocol rerun in progress
+
+The active release is intentionally incomplete. Llama-3.2-3B and Gemma-3-12B-it intervention results, detector/steering predictors and affected historical supplementary records have been retired from main pending a unified rerun. Direct QA and five external baselines remain (36,000 records per pending model). Qwen3-4B and Qwen3-8B retain all 114,000 original normalized evaluation rows each. Cross-model statistical results are pending recalculation. Missing records are not zero-valued results.
+
+The original full release is preserved in the pre-reset archive branch and in the original checksum-verified transfer ZIP backups held by the owner. All original experiment workflow source code is retained. Source-only initial screening records for the pending models remain as reusable acquisition evidence; they are not frozen final policies.
+
+See `Protocol_Status.json` for machine-readable status. Do not use this interim release as a finished four-model comparison. This does not erase repository history.
+
+---
+
+## Previous documentation (historical)
+
 # The Preservation Bottleneck
 
 Research artifacts for answerability-guided activation steering: detecting unanswerability, repairing incorrect responses, and preserving correct responses.

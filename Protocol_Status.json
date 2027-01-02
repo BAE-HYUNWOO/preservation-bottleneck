@@ -1,0 +1,30 @@
+{
+  "status": "partial_release_pending_unified_protocol",
+  "pending_models": [
+    "gemma3_12b_it",
+    "llama_3_2_3b"
+  ],
+  "retained_methods": [
+    "Ans. steer.",
+    "CAA",
+    "CoT",
+    "Lavi + HA",
+    "P(True)",
+    "Vanilla"
+  ],
+  "complete_models": [
+    "qwen3_4b",
+    "qwen3_8b"
+  ],
+  "retired_analysis": [
+    "cross-model statistics",
+    "oracle and FLOPs summaries pending recalculation"
+  ],
+  "archive_branch": "archive-before-unified-protocol-20270103",
+  "source_main_commit": "ab77e6f77405f75eca8848be4b7f391daf23feee",
+  "source_release_sha256": {
+    "Release_Transfer_4B_Llama.zip": "fa6200fb8fbd1c8089d4592052e7b3ce3809d00f809a0fabc823369a2facf845",
+    "Release_Transfer_8B.zip": "0db348313685c94ce5dc70f922290e5a8a1eeb8d441b16e13be5026afd13b694",
+    "Release_Transfer_12B_protocol_rerun.zip": "fcd0f82da42ac295d3eac4bd4b72594bec87dd58b6bd3efe06d7c34ffbe96e51"
+  }
+}
